@@ -30,12 +30,13 @@ list.append(...items);
 const onPictureClick = list.addEventListener("click", (event) => {
   event.preventDefault();
 
-  const onEscapeClicken = (e) => {
-    if (e.key === "Escape") {
-      instance.close();
-    }
-  };
   if (event.target.nodeName === "IMG") {
+    const onEscapeClicken = (e) => {
+      if (e.key === "Escape") {
+        instance.close();
+      }
+    };
+
     const instance = basicLightbox.create(
       `
         <img class="gallery__image" src=${event.target.dataset.source}>
